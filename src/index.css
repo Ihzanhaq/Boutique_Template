@@ -1,0 +1,167 @@
+@import 'tailwindcss';
+
+/* Class-based dark mode: toggled via `.dark` on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Playfair Display', ui-serif, Georgia, serif;
+
+  /* Brand palette — warm, editorial boutique */
+  --color-ink: #1a1714;
+  --color-cream: #f6f1ea;
+
+  --color-brand-50: #fbf6f0;
+  --color-brand-100: #f3e7d8;
+  --color-brand-200: #e7ceb3;
+  --color-brand-300: #d8af86;
+  --color-brand-400: #c9905f;
+  --color-brand-500: #b97746;
+  --color-brand-600: #a4613a;
+  --color-brand-700: #884c31;
+  --color-brand-800: #6f3f2d;
+  --color-brand-900: #5c3527;
+
+  --color-clay-50: #f7f5f3;
+  --color-clay-100: #ece7e1;
+  --color-clay-200: #d9cfc4;
+  --color-clay-300: #bfae9d;
+  --color-clay-400: #a08a74;
+  --color-clay-500: #87715b;
+  --color-clay-600: #6d5a48;
+  --color-clay-700: #57483b;
+  --color-clay-800: #483c33;
+  --color-clay-900: #3e342d;
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 28s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --surface: 246 241 234; /* cream */
+    --surface-elevated: 255 255 255;
+    --content: 26 23 20; /* ink */
+    --content-muted: 109 90 72;
+    --line: 217 207 196;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --surface: 18 16 14;
+    --surface-elevated: 30 27 24;
+    --content: 244 239 232;
+    --content-muted: 168 152 137;
+    --line: 56 49 43;
+  }
+
+  * {
+    border-color: rgb(var(--line));
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: rgb(var(--surface));
+    color: rgb(var(--content));
+    font-family: var(--font-sans);
+    transition: background-color 0.4s var(--ease-smooth), color 0.4s var(--ease-smooth);
+  }
+
+  ::selection {
+    background-color: var(--color-brand-300);
+    color: var(--color-ink);
+  }
+
+  /* Reduced-motion users: GSAP also checks this, but keep CSS calm too */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .surface {
+    background-color: rgb(var(--surface));
+  }
+  .surface-elevated {
+    background-color: rgb(var(--surface-elevated));
+  }
+  .surface-overlay {
+    background-color: rgb(var(--surface) / 0.82);
+  }
+  .text-content {
+    color: rgb(var(--content));
+  }
+  .text-muted {
+    color: rgb(var(--content-muted));
+  }
+  .border-line {
+    border-color: rgb(var(--line));
+  }
+
+  .container-px {
+    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Animated underline used on links / nav */
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1px;
+    width: 100%;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s var(--ease-smooth);
+  }
+  .link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* Custom scrollbar for a refined feel */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--surface));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--content-muted) / 0.4);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--content-muted) / 0.7);
+}
